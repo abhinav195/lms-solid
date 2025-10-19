@@ -1,0 +1,28 @@
+22:57:57.556 INFO  c.example.lms.service.SearchService - Search 'Clean' -> 1 results via TitleSearchStrategy
+22:57:57.560 INFO  com.example.lms.App - Title search 'Clean' -> 1
+22:57:57.562 INFO  c.example.lms.service.SearchService - Search 'Martin' -> 2 results via AuthorSearchStrategy
+22:57:57.563 INFO  com.example.lms.App - Author search 'Martin' -> 2
+22:57:57.566 INFO  c.example.lms.service.SearchService - Search '9780132350884' -> 1 results via IsbnSearchStrategy
+22:57:57.566 INFO  com.example.lms.App - ISBN search '9780132350884' -> 1
+22:57:57.570 INFO  c.example.lms.service.LendingService - Checkout item 5b7125d3-371a-45cf-a52a-6edd943c41db to patron 1008b95b-9917-4e77-8e6a-92515a31cf3a due 2025-10-24
+22:57:57.573 INFO  c.e.lms.service.ReservationService - Reservation queued: patron 085e3f74-ea9a-4d5e-b97c-c800b52a27a4 for book 302d0bd7-73d1-4b31-b7e0-edddea2ad023 at fe5242be-56e1-4c0f-bdd1-108fa586f993
+22:57:57.575 INFO  c.example.lms.service.LendingService - Return item 5b7125d3-371a-45cf-a52a-6edd943c41db (loan 86ed7f0c-b120-4a83-9925-8c1010b5bfcb)
+22:57:57.577 INFO  c.e.l.n.NotificationService - Notify patron 085e3f74-ea9a-4d5e-b97c-c800b52a27a4: Book 302d0bd7-73d1-4b31-b7e0-edddea2ad023 is available at branch fe5242be-56e1-4c0f-bdd1-108fa586f993
+22:57:57.577 INFO  c.e.lms.service.ReservationService - Reservation advanced: next patron 085e3f74-ea9a-4d5e-b97c-c800b52a27a4 for book 302d0bd7-73d1-4b31-b7e0-edddea2ad023
+22:57:57.577 INFO  c.example.lms.service.BranchService - Transfer started for item 76537338-dd58-454a-b9da-4410a31e71b7 from fe5242be-56e1-4c0f-bdd1-108fa586f993 to c510599c-3915-4734-b5d4-b6e55e6e8d14
+22:57:57.577 INFO  c.example.lms.service.BranchService - Transfer completed for item 76537338-dd58-454a-b9da-4410a31e71b7 now at c510599c-3915-4734-b5d4-b6e55e6e8d14
+22:57:57.587 INFO  com.example.lms.App - Recommendations for Alice -> [Refactoring, Clean Code]
+19:30:32.510 INFO  c.example.lms.service.SearchService - Search 'Clean' -> 1 results via TitleSearchStrategy
+19:30:32.516 INFO  com.example.lms.App - Title search 'Clean' -> 1
+19:30:32.519 INFO  c.example.lms.service.SearchService - Search 'Martin' -> 2 results via AuthorSearchStrategy
+19:30:32.519 INFO  com.example.lms.App - Author search 'Martin' -> 2
+19:30:32.522 INFO  c.example.lms.service.SearchService - Search '9780132350884' -> 1 results via IsbnSearchStrategy
+19:30:32.522 INFO  com.example.lms.App - ISBN search '9780132350884' -> 1
+19:30:32.525 INFO  c.example.lms.service.LendingService - Checkout item 6742495c-c761-4548-bc20-55826f91bd64 to patron 09561c5f-0efe-4d71-86a9-db0dae21acef due 2025-11-02
+19:30:32.528 INFO  c.e.lms.service.ReservationService - Reservation queued: patron 304ad233-2a34-4177-904c-8582d5e1b867 for book f39c2b65-bb83-4417-bd56-8a37126935f8 at 26b55ace-e116-4add-b6c6-d29075901bf6
+19:30:32.530 INFO  c.example.lms.service.LendingService - Return item 6742495c-c761-4548-bc20-55826f91bd64 (loan 04b882ad-b6d9-400d-8ac2-5413738d7ff4)
+19:30:32.531 INFO  c.e.l.n.NotificationService - Notify patron 304ad233-2a34-4177-904c-8582d5e1b867: Book f39c2b65-bb83-4417-bd56-8a37126935f8 is available at branch 26b55ace-e116-4add-b6c6-d29075901bf6
+19:30:32.531 INFO  c.e.lms.service.ReservationService - Reservation advanced: next patron 304ad233-2a34-4177-904c-8582d5e1b867 for book f39c2b65-bb83-4417-bd56-8a37126935f8
+19:30:32.532 INFO  c.example.lms.service.BranchService - Transfer started for item a66306e7-69ba-43b1-89ad-08552218ffb8 from 26b55ace-e116-4add-b6c6-d29075901bf6 to 9e41017d-5c6a-4d62-a628-5fc1218ed15f
+19:30:32.532 INFO  c.example.lms.service.BranchService - Transfer completed for item a66306e7-69ba-43b1-89ad-08552218ffb8 now at 9e41017d-5c6a-4d62-a628-5fc1218ed15f
+19:30:32.547 INFO  com.example.lms.App - Recommendations for Alice -> [Refactoring, Clean Code]

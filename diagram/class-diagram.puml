@@ -1,0 +1,136 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "Domain" {
+  class Book {
+    -UUID id
+    -String isbn
+    -String title
+    -String author
+    -Set<String> tags
+  }
+
+  class InventoryItem {
+    -UUID id
+    -UUID bookId
+    -UUID branchId
+    -InventoryStatus status
+  }
+
+  enum InventoryStatus {
+    AVAILABLE
+    CHECKED_OUT
+    RESERVED
+    IN_TRANSFER
+  }
+
+  class Patron {
+    -UUID id
+    -String name
+    -String email
+    -List<UUID> loanHistory
+    -Set<String> preferences
+  }
+
+  class LoanRecord {
+    -UUID id
+    -UUID itemId
+    -UUID patronId
+    -LocalDate checkoutDate
+    -LocalDate dueDate
+    -LocalDate returnDate
+  }
+
+  class LibraryBranch {
+    -UUID id
+    -String name
+  }
+
+  class Reservation {
+    -UUID id
+    -UUID bookId
+    -Queue<UUID> patronQueue
+    -UUID branchId
+  }
+}
+
+package "Search (Strategy)" {
+  interface SearchStrategy {
+    +List<Book> search(String query)
+  }
+  class TitleSearchStrategy
+  class AuthorSearchStrategy
+  class IsbnSearchStrategy
+  SearchStrategy <|.. TitleSearchStrategy
+  SearchStrategy <|.. AuthorSearchStrategy
+  SearchStrategy <|.. IsbnSearchStrategy
+}
+
+package "Observer (Reservation Notifications)" {
+  interface ReservationObserver {
+    +void onAvailable(UUID bookId, UUID patronId, UUID branchId)
+  }
+  class NotificationService implements ReservationObserver
+}
+
+package "Repositories (DIP)" {
+  interface BookRepository
+  interface PatronRepository
+  interface InventoryRepository
+  interface LoanRepository
+  interface ReservationRepository
+
+  class InMemoryBookRepository
+  class InMemoryPatronRepository
+  class InMemoryInventoryRepository
+  class InMemoryLoanRepository
+  class InMemoryReservationRepository
+
+  BookRepository <|.. InMemoryBookRepository
+  PatronRepository <|.. InMemoryPatronRepository
+  InventoryRepository <|.. InMemoryInventoryRepository
+  LoanRepository <|.. InMemoryLoanRepository
+  ReservationRepository <|.. InMemoryReservationRepository
+}
+
+package "Services" {
+  class LendingService {
+    +synchronized checkout(UUID patronId, UUID itemId, LocalDate dueDate)
+    +synchronized returnItem(UUID itemId)
+  }
+  class SearchService {
+    -SearchStrategy strategy
+    +setStrategy(SearchStrategy)
+    +search(String): List<Book>
+  }
+  class BranchService {
+    +transferItem(UUID itemId, UUID fromBranchId, UUID toBranchId)
+  }
+  class ReservationService {
+    +reserve(UUID patronId, UUID bookId, UUID branchId)
+    +cancel(UUID patronId, UUID bookId, UUID branchId)
+    +onItemReturned(UUID itemId)
+    +subscribe(ReservationObserver)
+    +unsubscribe(ReservationObserver)
+  }
+  class RecommendationService {
+    +recommend(UUID patronId, int limit): List<Book>
+  }
+}
+
+Book "1" o-- "*" InventoryItem
+InventoryItem "*" --> "0..1" LoanRecord : fulfills
+Patron "1" -- "*" LoanRecord : borrows
+LibraryBranch "1" o-- "*" InventoryItem
+Book "1" -- "0..1" Reservation : queue per title/branch
+ReservationService ..> ReservationObserver : notify
+SearchService --> SearchStrategy
+LendingService --> InventoryRepository
+LendingService --> LoanRepository
+LendingService --> PatronRepository
+SearchService --> BookRepository
+BranchService --> InventoryRepository
+ReservationService --> ReservationRepository
+RecommendationService --> LoanRepository
+RecommendationService --> BookRepository
+@enduml
